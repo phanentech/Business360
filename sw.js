@@ -24,6 +24,7 @@ self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET' || req.headers.has('range')) return;
   const url = new URL(req.url);
+  if (/(^|\.)(accounts\.google\.com|gstatic\.com|googleapis\.com)$/.test(url.hostname)) return; // Google sign-in is never cached
 
   if (req.mode === 'navigate') {
     e.respondWith((async () => {
